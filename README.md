@@ -45,13 +45,41 @@ If Azurite is not running, pages that read or write storage will fail until the 
 
 ## Game flow
 
-1. Author questions at `/questions/new` (existing or new topic, value 100–500, optional photo, description, correct answer, three wrong answers).
+1. Author questions at `/questions/new` (existing or new topic, value 100–500, optional photo, description, correct answer, three wrong answers), or use **Add with CSV**.
 2. Start a game at `/games/new` and enter player names.
 3. On the board, topics are columns and values are rows. The host selects the cell players want.
 4. Opening a question shuffles the four answers and labels them A, B, C, D so players can hold up a letter.
 5. Host controls: **Show the question**, **Show the answer**, then **Next**.
 6. After Next, the host is asked **Who got the answer correct?** Selected players receive the question value. Nobody is allowed.
 7. Scores stay visible. Used questions are marked. The host can end the game and see the winner.
+
+## CSV import
+
+On `/questions/new`, paste CSV text into **Add with CSV** and click **Add**. Photos are not part of the CSV. The import is all-or-nothing: if any check fails, the errors are shown and no questions or topics from that paste are saved.
+
+Header (required, exact names and order):
+
+```
+topic,value,description,correctAnswer,wrongAnswer1,wrongAnswer2,wrongAnswer3
+```
+
+Example row:
+
+```
+Science,100,What planet is closest to the Sun?,Mercury,Venus,Earth,Mars
+```
+
+If a field contains a comma or quote, wrap it in double quotes and escape inner quotes by doubling them.
+
+Validation rules:
+
+- The paste must include the header and at least one question row.
+- Required columns: `topic`, `value`, `description`, `correctAnswer`, `wrongAnswer1`, `wrongAnswer2`, `wrongAnswer3`. Extra columns are rejected.
+- `topic`, `description`, and all four answers must be non-empty.
+- `value` must be `100`, `200`, `300`, `400`, or `500`.
+- The four answers on a row must be different.
+- A topic may have only one question per value. The CSV is rejected if that topic+value already exists in storage, or if the paste repeats the same topic+value. Topic matching ignores case.
+- Quoted fields and commas inside quotes are supported.
 
 ## Routes
 

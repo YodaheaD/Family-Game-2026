@@ -32,9 +32,14 @@ export default async function QuestionsPage() {
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
-        <Button asChild>
-          <Link href="/questions/new">Add question</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild>
+            <Link href="/questions/new">Add question</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/questions/new">Add with CSV</Link>
+          </Button>
+        </div>
         {questions.length === 0 ? (
           <p>No questions yet. Author a few before starting a game.</p>
         ) : (

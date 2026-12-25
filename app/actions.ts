@@ -17,7 +17,12 @@ import {
   uploadQuestionPhoto,
   listQuestions,
 } from "@/lib/storage";
+import { validateQuestionCsv } from "@/lib/csv";
 import { QUESTION_VALUES, type QuestionValue } from "@/lib/types";
+
+export type CsvImportState = {
+  errors: string[];
+};
 
 function requiredString(formData: FormData, key: string): string {
   const value = String(formData.get(key) ?? "").trim();
@@ -75,6 +80,58 @@ export async function createQuestionAction(formData: FormData) {
     wrongAnswer3,
     photoBlobName,
   });
+
+  revalidatePath("/questions");
+  revalidatePath("/questions/new");
+  redirect("/questions");
+}
+
+export async function addQuestionsFromCsvAction(
+  _prevState: CsvImportState,
+  formData: FormData,
+): Promise<CsvImportState> {
+  const csv = String(formData.get("csv") ?? "");
+  const [existingQuestions, existingTopics] = await Promise.all([
+    listQuestions(),
+    listTopics(),
+  ]);
+
+  const { rows, errors } = validateQuestionCsv(
+    csv,
+    existingQuestions.map((question) => ({
+      topicName: question.topicName,
+      value: question.value,
+    })),
+  );
+
+  if (errors.length > 0) {
+    return { errors };
+  }
+
+  const topicByName = new Map(
+    existingTopics.map((topic) => [topic.name.toLowerCase(), topic]),
+  );
+
+  for (const row of rows) {
+    const key = row.topic.toLowerCase();
+    let topic = topicByName.get(key);
+    if (!topic) {
+      topic = await createTopic(row.topic);
+      topicByName.set(key, topic);
+    }
+
+    await createQuestion({
+      topicId: topic.id,
+      topicName: topic.name,
+      value: row.value,
+      description: row.description,
+      correctAnswer: row.correctAnswer,
+      wrongAnswer1: row.wrongAnswer1,
+      wrongAnswer2: row.wrongAnswer2,
+      wrongAnswer3: row.wrongAnswer3,
+      photoBlobName: null,
+    });
+  }
 
   revalidatePath("/questions");
   revalidatePath("/questions/new");

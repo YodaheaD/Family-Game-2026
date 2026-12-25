@@ -46,6 +46,9 @@ export default async function HomePage() {
           <Button asChild variant="outline">
             <Link href="/questions">View questions</Link>
           </Button>
+          <Button asChild variant="outline">
+            <Link href="/questions/new">Add with CSV</Link>
+          </Button>
         </CardContent>
       </Card>
 
