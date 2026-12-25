@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Boston Celtics green, white, and gold */
+    --background: 0 0% 100%;
+    --foreground: 145 40% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 145 40% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 145 40% 12%;
+    --primary: 145 100% 24%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 145 20% 94%;
+    --secondary-foreground: 145 100% 18%;
+    --muted: 145 15% 95%;
+    --muted-foreground: 145 10% 35%;
+    --accent: 46 100% 59%;
+    --accent-foreground: 145 100% 16%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 145 15% 85%;
+    --input: 145 15% 85%;
+    --ring: 145 100% 24%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
