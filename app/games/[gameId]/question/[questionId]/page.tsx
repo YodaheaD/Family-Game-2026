@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import {
+  goBackFromQuestionAction,
   nextAfterAnswerAction,
   showAnswerAction,
 } from "@/app/actions";
@@ -89,12 +90,20 @@ export default async function QuestionPlayPage({
           </div>
 
           {canReveal ? (
-            <form action={showAnswerAction}>
-              <input type="hidden" name="gameId" value={gameId} />
-              <Button type="submit" size="lg" className="text-2xl">
-                Reveal answer
-              </Button>
-            </form>
+            <div className="flex flex-wrap gap-2">
+              <form action={goBackFromQuestionAction}>
+                <input type="hidden" name="gameId" value={gameId} />
+                <Button type="submit" variant="outline" size="lg" className="text-2xl">
+                  Go Back
+                </Button>
+              </form>
+              <form action={showAnswerAction}>
+                <input type="hidden" name="gameId" value={gameId} />
+                <Button type="submit" size="lg" className="text-2xl">
+                  Reveal answer
+                </Button>
+              </form>
+            </div>
           ) : null}
 
           {game.phase === "answer" ? (

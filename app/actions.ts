@@ -188,6 +188,26 @@ export async function openQuestionAction(formData: FormData) {
   redirect(`/games/${gameId}/question/${question.id}`);
 }
 
+export async function goBackFromQuestionAction(formData: FormData) {
+  const gameId = requiredString(formData, "gameId");
+  const game = await getGame(gameId);
+  if (!game || game.status !== "active") {
+    throw new Error("Game is not active");
+  }
+  if (game.phase !== "ready" && game.phase !== "question") {
+    throw new Error("Go Back is only available before the answer is revealed");
+  }
+
+  game.currentQuestionId = null;
+  game.currentTopicId = null;
+  game.answerOrder = [];
+  game.phase = "board";
+  await saveGame(game);
+
+  revalidatePath(`/games/${gameId}`);
+  redirect(`/games/${gameId}`);
+}
+
 export async function showAnswerAction(formData: FormData) {
   const gameId = requiredString(formData, "gameId");
   const game = await getGame(gameId);
