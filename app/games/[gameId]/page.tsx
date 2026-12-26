@@ -54,18 +54,18 @@ export default async function GameBoardPage({
   ).length;
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6 text-2xl">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-semibold">Game board</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-5xl font-semibold">Game board</h1>
+          <p className="text-2xl text-muted-foreground">
             Host selects the question the players want. Used questions stay
             marked.
           </p>
         </div>
         <form action={endGameAction}>
           <input type="hidden" name="gameId" value={gameId} />
-          <Button type="submit" variant="outline">
+          <Button type="submit" variant="outline" size="lg" className="text-2xl">
             End game
           </Button>
         </form>
@@ -76,15 +76,17 @@ export default async function GameBoardPage({
       {game.currentQuestionId ? (
         <Card>
           <CardHeader>
-            <CardTitle>Question in progress</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-4xl">Question in progress</CardTitle>
+            <CardDescription className="text-2xl">
               Return to the open question to finish the reveal and scoring.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form action={returnToOpenQuestionAction}>
               <input type="hidden" name="gameId" value={gameId} />
-              <Button type="submit">Resume question</Button>
+              <Button type="submit" size="lg" className="text-2xl">
+                Resume question
+              </Button>
             </form>
           </CardContent>
         </Card>
@@ -93,10 +95,10 @@ export default async function GameBoardPage({
       {topics.length === 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle>No questions yet</CardTitle>
+            <CardTitle className="text-4xl">No questions yet</CardTitle>
           </CardHeader>
           <CardContent>
-            <Button asChild>
+            <Button asChild size="lg" className="text-2xl">
               <Link href="/questions/new">Author a question</Link>
             </Button>
           </CardContent>
@@ -111,7 +113,7 @@ export default async function GameBoardPage({
           {topics.map((topic) => (
             <Card key={topic.id}>
               <CardHeader>
-                <CardTitle>{topic.name}</CardTitle>
+                <CardTitle className="text-3xl">{topic.name}</CardTitle>
               </CardHeader>
             </Card>
           ))}
@@ -130,16 +132,26 @@ export default async function GameBoardPage({
                 <Card key={`${topic.id}-${value}`}>
                   <CardContent className="flex items-center justify-center p-4">
                     {unused && !game.currentQuestionId ? (
-                      <form action={openQuestionAction}>
+                      <form action={openQuestionAction} className="w-full">
                         <input type="hidden" name="gameId" value={gameId} />
                         <input type="hidden" name="topicId" value={topic.id} />
                         <input type="hidden" name="value" value={value} />
-                        <Button type="submit" className="w-full">
+                        <Button
+                          type="submit"
+                          size="lg"
+                          className="h-16 w-full text-4xl"
+                        >
                           {value}
                         </Button>
                       </form>
                     ) : (
-                      <Button type="button" variant="secondary" disabled>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="lg"
+                        disabled
+                        className="h-16 w-full text-3xl"
+                      >
                         {used ? "Used" : exists ? value : "—"}
                       </Button>
                     )}
@@ -151,7 +163,7 @@ export default async function GameBoardPage({
         </div>
       )}
 
-      <p className="text-sm text-muted-foreground">
+      <p className="text-2xl text-muted-foreground">
         {remaining} question{remaining === 1 ? "" : "s"} remaining.
       </p>
     </div>

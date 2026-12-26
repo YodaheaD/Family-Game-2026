@@ -181,20 +181,11 @@ export async function openQuestionAction(formData: FormData) {
   game.currentQuestionId = question.id;
   game.currentTopicId = question.topicId;
   game.answerOrder = shuffledAnswersFor(question);
-  game.phase = "ready";
+  game.phase = "question";
   await saveGame(game);
 
   revalidatePath(`/games/${gameId}`);
   redirect(`/games/${gameId}/question/${question.id}`);
-}
-
-export async function showQuestionAction(formData: FormData) {
-  const gameId = requiredString(formData, "gameId");
-  const game = await getGame(gameId);
-  if (!game || !game.currentQuestionId) throw new Error("No question is open");
-  game.phase = "question";
-  await saveGame(game);
-  revalidatePath(`/games/${gameId}/question/${game.currentQuestionId}`);
 }
 
 export async function showAnswerAction(formData: FormData) {

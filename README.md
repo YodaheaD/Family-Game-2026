@@ -48,8 +48,8 @@ If Azurite is not running, pages that read or write storage will fail until the 
 1. Author questions at `/questions/new` (existing or new topic, value 100–500, optional photo, description, correct answer, three wrong answers), or use **Add with CSV**.
 2. Start a game at `/games/new` and enter player names.
 3. On the board, topics are columns and values are rows. The host selects the cell players want.
-4. Opening a question shuffles the four answers and labels them A, B, C, D so players can hold up a letter.
-5. Host controls: **Show the question**, **Show the answer**, then **Next**.
+4. Opening a question immediately shows the question and the shuffled answers labeled A, B, C, D so players can hold up a letter. The correct answer is not marked yet.
+5. Host controls: **Reveal answer**, then **Next**.
 6. After Next, the host is asked **Who got the answer correct?** Selected players receive the question value. Nobody is allowed.
 7. Scores stay visible. Used questions are marked. The host can end the game and see the winner.
 

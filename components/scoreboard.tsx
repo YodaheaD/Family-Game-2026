@@ -12,11 +12,11 @@ export function Scoreboard({ players }: { players: Player[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Scores</CardTitle>
+        <CardTitle className="text-4xl">Scores</CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-wrap gap-2">
+      <CardContent className="flex flex-wrap gap-3">
         {ranked.map((player) => (
-          <Badge key={player.id} variant="secondary">
+          <Badge key={player.id} variant="secondary" className="px-4 py-2 text-3xl">
             {player.name}: {player.score}
           </Badge>
         ))}

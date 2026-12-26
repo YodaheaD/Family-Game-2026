@@ -2,7 +2,6 @@ import { notFound, redirect } from "next/navigation";
 import {
   nextAfterAnswerAction,
   showAnswerAction,
-  showQuestionAction,
 } from "@/app/actions";
 import { Scoreboard } from "@/components/scoreboard";
 import { ScoringForm } from "@/components/scoring-form";
@@ -42,77 +41,68 @@ export default async function QuestionPlayPage({
   const players = await listPlayers(gameId);
   const answers = labeledAnswers(question, game.answerOrder);
   const photo = photoUrl(question.photoBlobName);
-  const showQuestion =
-    game.phase === "question" ||
-    game.phase === "answer" ||
-    game.phase === "scoring";
   const showAnswer = game.phase === "answer" || game.phase === "scoring";
+  const canReveal = game.phase === "ready" || game.phase === "question";
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6 text-2xl">
       <Scoreboard players={players} />
 
       <Card>
         <CardHeader>
-          <CardTitle>
+          <CardTitle className="text-4xl">
             {question.topicName} · {question.value}
           </CardTitle>
-          <CardDescription>
-            Players hold up A, B, C, or D. The host controls each reveal.
+          <CardDescription className="text-2xl">
+            Players hold up A, B, C, or D. The host reveals the correct answer
+            after they choose.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
-          {game.phase === "ready" ? (
-            <form action={showQuestionAction}>
-              <input type="hidden" name="gameId" value={gameId} />
-              <Button type="submit">Show the question</Button>
-            </form>
+          <p className="text-4xl">{question.description}</p>
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={photo}
+              alt="Question"
+              className="max-h-80 w-auto rounded-md border"
+            />
           ) : null}
+          <div className="grid gap-2 md:grid-cols-2">
+            {answers.map((answer) => (
+              <Card key={answer.letter}>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3 text-3xl">
+                    <Badge className="px-3 py-1 text-3xl">{answer.letter}</Badge>
+                    {answer.text}
+                  </CardTitle>
+                </CardHeader>
+                {showAnswer && answer.isCorrect ? (
+                  <CardContent>
+                    <Badge variant="secondary" className="px-3 py-1 text-2xl">
+                      Correct answer
+                    </Badge>
+                  </CardContent>
+                ) : null}
+              </Card>
+            ))}
+          </div>
 
-          {showQuestion ? (
-            <>
-              <p className="text-lg">{question.description}</p>
-              {photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={photo}
-                  alt="Question"
-                  className="max-h-80 w-auto rounded-md border"
-                />
-              ) : null}
-              <div className="grid gap-2 md:grid-cols-2">
-                {answers.map((answer) => (
-                  <Card key={answer.letter}>
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-2">
-                        <Badge>{answer.letter}</Badge>
-                        {showAnswer ? answer.text : "Hidden until reveal"}
-                      </CardTitle>
-                    </CardHeader>
-                    {showAnswer && answer.isCorrect ? (
-                      <CardContent>
-                        <Badge variant="secondary">Correct answer</Badge>
-                      </CardContent>
-                    ) : null}
-                  </Card>
-                ))}
-              </div>
-            </>
-          ) : (
-            <p>The question is ready. Show it when the players are set.</p>
-          )}
-
-          {game.phase === "question" ? (
+          {canReveal ? (
             <form action={showAnswerAction}>
               <input type="hidden" name="gameId" value={gameId} />
-              <Button type="submit">Show the answer</Button>
+              <Button type="submit" size="lg" className="text-2xl">
+                Reveal answer
+              </Button>
             </form>
           ) : null}
 
           {game.phase === "answer" ? (
             <form action={nextAfterAnswerAction}>
               <input type="hidden" name="gameId" value={gameId} />
-              <Button type="submit">Next</Button>
+              <Button type="submit" size="lg" className="text-2xl">
+                Next
+              </Button>
             </form>
           ) : null}
         </CardContent>
@@ -121,9 +111,11 @@ export default async function QuestionPlayPage({
       {game.phase === "scoring" ? (
         <Card>
           <CardHeader>
-            <CardTitle>Who got the answer correct?</CardTitle>
+            <CardTitle className="text-4xl">
+              Who got the answer correct?
+            </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="text-2xl">
             <ScoringForm
               gameId={gameId}
               players={players}

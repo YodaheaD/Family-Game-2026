@@ -29,16 +29,17 @@ export function ScoringForm({
           ))
         : null}
 
-      <p className="text-sm text-muted-foreground">
+      <p className="text-2xl text-muted-foreground">
         Award {value} points to each selected player. Choose nobody if no one
         got it.
       </p>
 
       <div className="grid gap-3">
         {players.map((player) => (
-          <div key={player.id} className="flex items-center gap-2">
+          <div key={player.id} className="flex items-center gap-3">
             <Checkbox
               id={`player-${player.id}`}
+              className="h-6 w-6"
               checked={!nobody && selected.includes(player.id)}
               disabled={nobody}
               onCheckedChange={(checked) => {
@@ -50,12 +51,15 @@ export function ScoringForm({
                 );
               }}
             />
-            <Label htmlFor={`player-${player.id}`}>{player.name}</Label>
+            <Label htmlFor={`player-${player.id}`} className="text-2xl">
+              {player.name}
+            </Label>
           </div>
         ))}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Checkbox
             id="nobody"
+            className="h-6 w-6"
             checked={nobody}
             onCheckedChange={(checked) => {
               const next = Boolean(checked);
@@ -63,11 +67,18 @@ export function ScoringForm({
               if (next) setSelected([]);
             }}
           />
-          <Label htmlFor="nobody">Nobody got it</Label>
+          <Label htmlFor="nobody" className="text-2xl">
+            Nobody got it
+          </Label>
         </div>
       </div>
 
-      <Button type="submit" disabled={!nobody && selected.length === 0}>
+      <Button
+        type="submit"
+        size="lg"
+        className="text-2xl"
+        disabled={!nobody && selected.length === 0}
+      >
         Award points and return to board
       </Button>
     </form>
