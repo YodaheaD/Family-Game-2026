@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -54,10 +53,6 @@ export default async function QuestionPlayPage({
           <CardTitle className="text-4xl">
             {question.topicName} · {question.value}
           </CardTitle>
-          <CardDescription className="text-2xl">
-            Players hold up A, B, C, or D. The host reveals the correct answer
-            after they choose.
-          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
           <p className="text-4xl">{question.description}</p>
